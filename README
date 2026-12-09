@@ -1,8 +1,0 @@
-gtop offers reconciliation methods for hierarchical time 
-series forecasting.
-
-Three different methods are implemented:
-  
-* simple l2-projection
-* hts (Hyndman, Ahmed, Athanasopoulos & Shang (2011))
-* gtop (van Erven & Cugliari, (2014))

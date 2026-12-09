@@ -1,11 +1,22 @@
 Package: gtop
 Type: Package
-Title: Hierarchical Forecasting reconciliation using a Game Theorical O P
+Title: Game-Theoretically Optimal Reconciliation of Hierarchical Forecasts
 Version: 0.1.0
 Date: 2013-12-22
-Author: Tim van Erven, Jairo Cugliari
-Maintainer: Jairo Cugliari <Jairo.Cugliari@univ-lyon2.fr>
-Description: Reconciliation methods for hierarchical time series forecasts.
+Authors@R: c(
+    person("Tim", "van Erven", role = "aut"),
+    person("Jairo", "Cugliari", role = c("aut", "cre"),
+           email = "Jairo.Cugliari@univ-lyon2.fr"))
+Description: Reconciles contemporaneous hierarchical time series forecasts so
+    that individual forecasts add up to the forecast of their total. Implements
+    a weighted L2 projection, OLS reconciliation, and the game-theoretically
+    optimal reconciliation of van Erven and Cugliari (2014), solved by
+    quadratic programming or a lasso-type coordinate descent.
 License: GPL-2 | GPL-3
-Imports:
-    quadprog
+URL: https://github.com/cugliari/gtop
+BugReports: https://github.com/cugliari/gtop/issues
+Depends: R (>= 3.5.0)
+Imports: quadprog
+Suggests: testthat (>= 3.0.0)
+Encoding: UTF-8
+Config/testthat/edition: 3
