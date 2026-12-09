@@ -78,7 +78,7 @@ gtopQuad <- function(preds_indiv,   pred_total,
   bvec <- c(0, t(Amat[, -1]) %*% y - rep(bounds_indiv, each = 2))
   dvec <- A2 %*% y
   
-  res <- solve.QP(Rinv, dvec, Amat, bvec, meq = 1, factorized = TRUE) 
+  res <- quadprog::solve.QP(Rinv, dvec, Amat, bvec, meq = 1, factorized = TRUE) 
   
   v <- - (t(res$solution - y) %*% A2 %*% (res$solution - y))
   
@@ -114,11 +114,37 @@ gtopLasso <- function(preds_indiv,   pred_total,
   # Lasso shooting divides the least square part by two which
   #  is equivalent to multipliying lambda by two so we had to
   #  divide lambda by two in order to compensate
-  t <- lassoshooting(x = D, y = b, lambda = 1, thr = 1e-8)$coefficients
+  t <- lassoShooting(D, b, lambda = 1, thr = 1e-8)
   s <- Uinv %*% (t + v)
   
   W <- sum( (D %*% t - b)^2 ) + 2 * sum(abs(t))
   V <- W - weight_total * z^2
   
   return(list(preds_indiv = preds_indiv + s, solution = V))
+}
+
+
+# Coordinate descent ("shooting") for min 0.5 * ||y - x b||^2 + lambda * sum(|b|)
+lassoShooting <- function(x, y, lambda, thr = 1e-8, maxit = 10000) {
+  x <- as.matrix(x); y <- as.numeric(y)
+  p <- ncol(x)
+  b <- numeric(p)
+  xx <- colSums(x^2)
+  r <- y
+  for (it in seq_len(maxit)) {
+    delta <- 0
+    for (j in seq_len(p)) {
+      if (xx[j] == 0) next
+      rho <- sum(x[, j] * r) + xx[j] * b[j]
+      bj <- sign(rho) * max(abs(rho) - lambda, 0) / xx[j]
+      d <- bj - b[j]
+      if (d != 0) {
+        r <- r - x[, j] * d
+        b[j] <- bj
+        delta <- max(delta, abs(d))
+      }
+    }
+    if (delta < thr) break
+  }
+  b
 }

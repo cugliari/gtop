@@ -6,27 +6,28 @@ gtop(preds_indiv, pred_total, weights_indiv, weight_total, bounds_indiv,
   solver = "quad")
 }
 \arguments{
-  \item{preds_indiv:}{vector contains the individual
+  \item{preds_indiv}{vector contains the individual
   predictions}
 
-  \item{pred_total:}{prediction for the sum of individuals}
+  \item{pred_total}{prediction for the sum of individuals}
 
-  \item{weights_indiv:}{vector, contains the weights of the
+  \item{weights_indiv}{vector, contains the weights of the
   individuals}
 
-  \item{weight_total:}{weight of the total}
+  \item{weight_total}{weight of the total}
 
-  \item{bounds_indiv}{: vector, contains the bounds of the
+  \item{bounds_indiv}{vector, contains the bounds of the
   individuals}
 
-  \item{solver}{: string, use quadratic programming
+  \item{solver}{string, use quadratic programming
   (\code{quad}) or Lasso-like solvers (\code{lasso})}
 }
 \value{
-A list with \item{pred_indivs} the reconciliated
-predictions for the individuals and the total,
-\item{solution} the solution to the associate minimisation
-problem.
+A list with \describe{
+\item{pred_indivs}{the reconciliated
+predictions for the individuals and the total,}
+\item{solution}{the solution to the associate minimisation
+problem.}}
 }
 \description{
 Uses a Game Theory approach to reconciliate hierarchical

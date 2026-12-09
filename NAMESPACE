@@ -1,2 +1,2 @@
-import(hts, lassoshooting, quadprog)
 export(gtop, hts, proj)
+importFrom(quadprog, solve.QP)

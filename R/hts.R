@@ -14,10 +14,11 @@
 
 hts <- function(preds_indiv, pred_total) {
   K <- length(preds_indiv)
-  fcasts <- matrix(c(pred_total, preds_indiv), ncol = K + 1)
   S      <- rbind(rep(1, K), diag(K))
-  ycombined <- combinef(fcasts, S, return = 'bottomlevelonly')
-  return(c(ycombined[, 1:K], sum(ycombined[, 1:K])))
+  y      <- c(pred_total, preds_indiv)
+  # OLS reconciliation: bottom-level = (S'S)^{-1} S' y
+  bottom <- as.numeric(solve(crossprod(S), crossprod(S, y)))
+  return(c(bottom, sum(bottom)))
 }
 
 
